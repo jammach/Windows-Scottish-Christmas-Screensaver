@@ -40,6 +40,7 @@ internal static class Program
                 case "w": mode = Mode.Window; break;
                 case "diag": diag = true; break;
                 case "devtools": devtools = true; break;
+                case "debugport": val ??= i + 1 < args.Length ? args[++i] : null; if (int.TryParse(val, out var dp)) Host.DebugPort = dp; break;
                 case "autoexit": val ??= i + 1 < args.Length ? args[++i] : null; int.TryParse(val, out autoExit); break;
             }
         }
@@ -69,6 +70,8 @@ internal static class Program
 /// <summary>Where the page lives and how the shared WebView2 environment is made.</summary>
 internal static class Host
 {
+    /// <summary>/debugport N (testing only): lets tools read the page state over the DevTools protocol.</summary>
+    public static int DebugPort;
     public static string DataFolder => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ScottishChristmas");
     public static string WebFolder => Path.Combine(DataFolder, "web");
 
@@ -90,7 +93,8 @@ internal static class Host
     /// </summary>
     public static Task<CoreWebView2Environment> CreateEnvironmentAsync()
     {
-        var options = new CoreWebView2EnvironmentOptions { AdditionalBrowserArguments = "--autoplay-policy=no-user-gesture-required" };
+        var args = "--autoplay-policy=no-user-gesture-required" + (DebugPort > 0 ? " --remote-debugging-port=" + DebugPort : "");
+        var options = new CoreWebView2EnvironmentOptions { AdditionalBrowserArguments = args };
         return CoreWebView2Environment.CreateAsync(null, DataFolder, options);
     }
 }

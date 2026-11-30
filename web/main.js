@@ -62,6 +62,7 @@
 
   const renderer = new LiveRenderer(canvas, makeWorker, preview ? 1 : 2);
   renderer.logSlow = q.has('hitch');
+  window.__renderer = renderer;     // for the test tools
   const layout = () => renderer.resize(window.innerWidth, window.innerHeight, LEVELS[level]);
   layout();
   let resizeTimer = 0;

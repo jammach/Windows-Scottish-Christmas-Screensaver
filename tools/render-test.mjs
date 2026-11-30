@@ -30,8 +30,8 @@ await new Promise(r => server.listen(0, '127.0.0.1', r));
 const port = server.address().port;
 
 const W = parseInt(process.env.W || '1920', 10), H = parseInt(process.env.H || '1080', 10);
-const browser = await chromium.launch({ channel: 'msedge', headless: true, args: process.env.GPU ? [] : [] });
-const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
+const browser = await chromium.launch({ channel: 'msedge', headless: true, args: process.env.ARGS ? process.env.ARGS.split(',') : [] });
+const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: +(process.env.DPR || 1) });
 const errors = [];
 page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errors.push(m.type() + ': ' + m.text()); else if (process.env.VERBOSE) console.log('console:', m.text()); });
 page.on('pageerror', e => errors.push('pageerror: ' + e.message));
