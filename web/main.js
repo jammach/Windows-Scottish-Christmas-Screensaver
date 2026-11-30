@@ -124,8 +124,23 @@
     }, { passive: true });
   }
 
-  // ---- the frame loop
+  // ---- sound (phase 3b). The host only passes sound=... to the window on the primary monitor, never to the preview.
+  const soundLevel = parseInt(q.get('sound') || '0', 10);
   let t0 = null, lastDraw = 0, shown = false, prevDraw = 0;
+  const sceneTime = () => startT + (performance.now() - t0) / 1000;
+  function startAudio() {
+    if (window.__audio || soundLevel < 1 || freeze || preview) return;
+    const ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'playback' });
+    window.__audio = new JourneyAudio(ctx, { level: Math.min(3, soundLevel), volume: parseInt(q.get('volume') || '40', 10), silentNight: parseInt(q.get('silentnight') || '1', 10), W: renderer.W, scenes: renderer.cache });
+    window.__audio.start(sceneTime, 1);          // the volume fades up over 2 s, starting 1 s from now
+  }
+  const soundBtn = document.getElementById('sound');
+  if (soundLevel > 0 && !inWebView && !freeze) {
+    soundBtn.style.display = 'block';           // browsers need a click before they will make sound (the host lifts that rule)
+    soundBtn.addEventListener('click', () => { startAudio(); soundBtn.style.display = 'none'; });
+  }
+
+  // ---- the frame loop
   function loop(ts) {
     if (!freeze) requestAnimationFrame(loop);
     const camNow = camAt(startT + (t0 === null ? 0 : (ts - t0) / 1000));
@@ -144,7 +159,10 @@
     }
     // a gentle fade up from the night colour, started 1.2 s after the first visible tiles are ready so the
     // one-off start-up stall (GPU set-up, first texture uploads) happens while the screen is still dark
-    if (!shown && ts - t0 > 1200) { shown = true; canvas.style.transition = 'opacity 0.9s linear'; canvas.style.opacity = 1; }
+    if (!shown && ts - t0 > 1200) {
+      shown = true; canvas.style.transition = 'opacity 0.9s linear'; canvas.style.opacity = 1;
+      if (inWebView) { try { startAudio(); } catch (e) { console.error('audio failed: ' + e); } }
+    }
     if (ts - lastDraw < minInterval) return;
     const t = startT + (ts - t0) / 1000;
     const w0 = performance.now();
