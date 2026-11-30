@@ -45,8 +45,8 @@ winget install --id Git.Git -e
 winget install --id Microsoft.DotNet.SDK.8 -e
 winget install --id OpenJS.NodeJS.LTS -e
 
-git clone <this repository>
-cd <the folder>
+git clone https://github.com/jammach/Windows-Scottish-Christmas-Screensaver.git
+cd Windows-Scottish-Christmas-Screensaver
 .\build.ps1          # makes dist\Scottish Christmas.scr
 .\install.ps1        # (run from a folder that holds the .scr, e.g. copy it next to the script)
 .\package.ps1 1.0.0  # makes the download zip in dist\
