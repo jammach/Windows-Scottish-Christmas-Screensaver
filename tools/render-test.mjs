@@ -35,7 +35,7 @@ const page = await browser.newPage({ viewport: { width: W, height: H }, deviceSc
 const errors = [];
 page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errors.push(m.type() + ': ' + m.text()); else if (process.env.VERBOSE) console.log('console:', m.text()); });
 page.on('pageerror', e => errors.push('pageerror: ' + e.message));
-await page.goto(`http://127.0.0.1:${port}/index.html?${query}`);
+await page.goto(`http://127.0.0.1:${port}/${process.env.PAGE || 'index.html'}?${query}`);
 try {
   await page.waitForFunction('window.__ready === true', null, { timeout: parseInt(process.env.WAIT || '60000', 10) });
 } catch (e) { errors.push('timeout waiting for window.__ready'); }

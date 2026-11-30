@@ -113,7 +113,7 @@
     if (window.__audio && window.__audio.fadeOut) window.__audio.fadeOut(150);
     if (inWebView) window.chrome.webview.postMessage('exit');
   }
-  if ((inWebView || q.has('saver')) && !preview) {
+  if ((inWebView || q.has('saver')) && !preview && !q.has('windowed')) {
     document.documentElement.style.cursor = 'none'; canvas.style.cursor = 'none';
     document.addEventListener('contextmenu', e => e.preventDefault());
     for (const ev of ['keydown', 'mousedown', 'wheel', 'touchstart']) window.addEventListener(ev, exitSaver, { passive: true });
