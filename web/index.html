@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scottish Christmas (development page)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: rgb(9, 13, 56); overflow: hidden; }
+  canvas { display: block; position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; }
+  #diag { position: fixed; left: 8px; top: 8px; padding: 6px 9px; font: 12px/1.35 Consolas, monospace; color: #cfe; background: rgba(0,0,0,.6); white-space: pre; display: none; z-index: 5; }
+  #sound { position: fixed; right: 8px; top: 8px; z-index: 5; display: none; }
+</style>
+</head>
+<body>
+<canvas id="screen"></canvas>
+<div id="diag"></div>
+<button id="sound">Start sound</button>
+<!-- tools/inline.mjs builds web/dist/saver.html from exactly these files (the order matters) -->
+<!--SRC-BEGIN-->
+<script src="src/1-support.js"></script>
+<script src="src/2-nature.js"></script>
+<script src="src/3-buildings.js"></script>
+<script src="src/4-santa.js"></script>
+<script src="src/5-world.js"></script>
+<script src="src/6-engine.js"></script>
+<script src="src/7-audio.js"></script>
+<script src="main.js"></script>
+<!--SRC-END-->
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "windows-scottish-christmas-screensaver",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Windows port of the Scottish Christmas screensaver (Canvas 2D + WebView2)",
+  "type": "module",
+  "license": "MIT",
+  "devDependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}
